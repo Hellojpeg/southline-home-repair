@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Southline Home Repair Co. — South Florida Repairs & Renovations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16283D;
+    --ink-soft:#2A3E56;
+    --paper:#EDEAE1;
+    --paper-hi:#F7F5EF;
+    --white:#FFFFFF;
+    --orange:#E8622C;
+    --orange-dark:#C34F1F;
+    --pine:#1F3D2B;
+    --rust:#B5541D;
+    --concrete:#8B887E;
+    --concrete-line: rgba(22,40,61,0.18);
+    --hole-bg: var(--paper);
+    --radius: 2px;
+    --maxw: 1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Barlow Condensed', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    margin:0;
+    color:var(--ink);
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  section{position:relative;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--rust);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;
+    height:2px;
+    background:var(--rust);
+    display:inline-block;
+  }
+  button, .btn{
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:700;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    cursor:pointer;
+    border:none;
+    border-radius:var(--radius);
+  }
+  .btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible{
+    outline:3px solid var(--orange);
+    outline-offset:2px;
+  }
+  .btn-primary{
+    background:var(--orange);
+    color:var(--white);
+    font-size:17px;
+    padding:15px 26px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:background 0.15s ease, transform 0.15s ease;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .btn-primary:hover{background:var(--orange-dark); transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--white);
+    border:1.5px solid rgba(255,255,255,0.5);
+    font-size:14.5px;
+    padding:10px 18px;
+  }
+  .btn-ghost:hover{border-color:#fff; background:rgba(255,255,255,0.08);}
+
+  /* ===== Perforated ticket card ===== */
+  .ticket{
+    background:var(--white);
+    border:1.5px solid var(--ink);
+    position:relative;
+    padding:26px 24px 22px 34px;
+  }
+  .ticket::before{ /* punch holes down the left edge */
+    content:"";
+    position:absolute;
+    left:-1px; top:14px; bottom:14px; width:16px;
+    background-image: radial-gradient(circle 5px, var(--hole-bg) 5px, transparent 5.5px);
+    background-size: 16px 24px;
+    background-repeat: repeat-y;
+    border-right: 1.5px dashed var(--concrete-line);
+  }
+  .ticket-code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    font-weight:600;
+    color:var(--concrete);
+    letter-spacing:0.06em;
+  }
+
+  /* ===== Header ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--ink);
+    color:var(--white);
+    transition:box-shadow 0.2s ease;
+  }
+  header.scrolled{box-shadow:0 4px 18px rgba(0,0,0,0.25);}
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:800; font-size:22px; letter-spacing:0.02em;
+    text-decoration:none; color:var(--white);
+  }
+  .logo .mark{
+    width:34px; height:34px; border:2px solid var(--orange);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; font-weight:600; color:var(--orange);
+    transform:rotate(-4deg);
+  }
+  nav.links{display:flex; gap:28px; align-items:center;}
+  nav.links a{
+    font-size:14.5px; font-weight:500; text-decoration:none;
+    color:rgba(255,255,255,0.85);
+    border-bottom:1px solid transparent;
+  }
+  nav.links a:hover{color:#fff; border-bottom-color:var(--orange);}
+  .header-cta{display:flex; align-items:center; gap:16px;}
+  .phone-link{
+    display:flex; flex-direction:column; align-items:flex-end;
+    text-decoration:none; color:#fff; line-height:1.15;
+  }
+  .phone-link small{color:rgba(255,255,255,0.6); font-size:11px; letter-spacing:0.08em; text-transform:uppercase;}
+  .phone-link strong{font-family:'IBM Plex Mono',monospace; font-size:17px;}
+  .menu-btn{display:none; background:none; border:none; color:#fff; font-size:26px;}
+
+  /* ===== Hero ===== */
+  .hero{
+    background:var(--ink);
+    color:var(--white);
+    padding:64px 0 90px;
+    overflow:hidden;
+    position:relative;
+  }
+  .hero::after{ /* blueprint grid texture */
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size:38px 38px;
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.05fr 0.95fr; gap:56px; align-items:center;
+    position:relative; z-index:1;
+  }
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 66px);
+    line-height:0.98;
+    color:#fff;
+  }
+  .hero h1 span{color:var(--orange);}
+  .hero-sub{
+    font-family:'Inter'; font-size:17.5px; color:rgba(255,255,255,0.78);
+    max-width:480px; margin-top:20px; line-height:1.6;
+  }
+  .hero-actions{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .hero-trust{
+    display:flex; gap:26px; margin-top:38px; flex-wrap:wrap;
+  }
+  .hero-trust div{display:flex; flex-direction:column;}
+  .hero-trust strong{font-family:'Barlow Condensed'; font-size:26px; color:#fff;}
+  .hero-trust span{font-size:12.5px; color:rgba(255,255,255,0.55); text-transform:uppercase; letter-spacing:0.05em;}
+
+  /* hero ticket visual */
+  .hero-ticket{
+    background:var(--paper-hi);
+    color:var(--ink);
+    border:1.5px solid rgba(0,0,0,0.15);
+    position:relative;
+    padding:26px 26px 24px;
+    transform:rotate(1.4deg);
+    box-shadow:14px 16px 0 rgba(0,0,0,0.28);
+  }
+  .hero-ticket::before{
+    content:"";
+    position:absolute; left:0; right:0; top:86px; height:0;
+    border-top:2px dashed rgba(22,40,61,0.3);
+  }
+  .hero-ticket::after{
+    content:"";
+    position:absolute; left:-9px; top:79px; width:18px; height:18px; border-radius:50%;
+    background:var(--ink);
+    box-shadow: calc(100% + 18px - 0px) 0 0 var(--ink);
+  }
+  .ht-top{display:flex; justify-content:space-between; align-items:flex-start;}
+  .ht-top .eyebrow{color:var(--rust);}
+  .ht-num{font-family:'IBM Plex Mono'; font-size:22px; font-weight:600;}
+  .ht-status{
+    margin-top:6px; display:inline-block;
+    font-family:'IBM Plex Mono'; font-size:11px; font-weight:600;
+    padding:4px 9px; border:1.5px solid var(--pine); color:var(--pine);
+    letter-spacing:0.08em; transform:rotate(-3deg);
+  }
+  .ht-body{padding-top:30px;}
+  .ht-row{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px dotted var(--concrete-line); font-size:14px;}
+  .ht-row span:first-child{color:var(--concrete); font-size:12.5px; text-transform:uppercase; letter-spacing:0.04em;}
+  .ht-row span:last-child{font-weight:600;}
+  .ht-stamp{
+    position:absolute; right:20px; bottom:18px;
+    border:2.5px solid var(--orange); color:var(--orange);
+    font-family:'Barlow Condensed'; font-weight:800; font-size:13px;
+    padding:6px 12px; letter-spacing:0.06em; transform:rotate(-9deg);
+    opacity:0.9;
+  }
+
+  /* ===== Trust bar ===== */
+  .trustbar{
+    background:var(--paper-hi);
+    border-bottom:1.5px solid var(--concrete-line);
+    padding:20px 0;
+  }
+  .trustbar .wrap{display:flex; flex-wrap:wrap; gap:28px; justify-content:space-between; align-items:center;}
+  .tb-item{display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--ink-soft); font-weight:600;}
+  .tb-item .seal{
+    width:30px; height:30px; border:2px solid var(--pine); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; color:var(--pine);
+    font-family:'IBM Plex Mono'; font-size:10px; font-weight:700; flex-shrink:0;
+  }
+
+  /* ===== Section shell ===== */
+  .section{padding:88px 0; --hole-bg: var(--paper);}
+  .section.alt{background:var(--paper-hi); --hole-bg: var(--paper-hi);}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head h2{font-size:clamp(30px,3.6vw,44px); margin-top:10px; line-height:1.02;}
+  .section-head p{color:var(--concrete); font-size:16px; margin-top:14px; max-width:520px;}
+
+  /* ===== Services grid ===== */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  }
+  .svc h3{font-size:23px; margin-bottom:8px;}
+  .svc p{font-size:14.5px; color:var(--concrete); margin:0 0 14px;}
+  .svc-tag{
+    font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--rust); font-weight:600;
+    display:inline-block; margin-top:2px;
+  }
+
+  /* ===== Process ===== */
+  .process{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border:1.5px solid var(--ink);
+  }
+  .proc-step{
+    padding:30px 26px; border-right:1.5px dashed var(--concrete-line);
+    background:var(--white);
+  }
+  .proc-step:last-child{border-right:none;}
+  .proc-stamp{
+    font-family:'IBM Plex Mono'; font-size:11px; font-weight:700; letter-spacing:0.08em;
+    padding:3px 9px; border:1.5px solid var(--pine); color:var(--pine); display:inline-block;
+    transform:rotate(-2deg); margin-bottom:16px;
+  }
+  .proc-step h3{font-size:21px; margin-bottom:8px;}
+  .proc-step p{font-size:14px; color:var(--concrete); margin:0;}
+
+  /* ===== Testimonials as signed stubs ===== */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .testi p{font-size:14.5px; color:var(--ink-soft); font-style:italic; margin:0 0 18px; line-height:1.6;}
+  .testi-sig{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    border-top:1px dashed var(--concrete-line); padding-top:12px;
+  }
+  .testi-sig strong{font-family:'Barlow Condensed'; font-size:17px; letter-spacing:0.02em;}
+  .testi-sig span{font-size:11.5px; color:var(--concrete); text-transform:uppercase; letter-spacing:0.05em;}
+  .stars{color:var(--orange); font-size:14px; letter-spacing:2px;}
+
+  /* ===== Service area ===== */
+  .area-wrap{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  .area-list{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;}
+  .area-chip{
+    font-family:'IBM Plex Mono'; font-size:12.5px; font-weight:600;
+    border:1.5px solid var(--ink); padding:6px 12px; color:var(--ink);
+  }
+
+  /* ===== Lead form ===== */
+  .lead{
+    background:var(--ink); color:#fff; padding:80px 0;
+    position:relative; overflow:hidden;
+  }
+  .lead::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size:38px 38px;
+    pointer-events:none;
+  }
+  .lead-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; position:relative; z-index:1;}
+  .lead h2{color:#fff; font-size:clamp(28px,3.4vw,40px); line-height:1.05;}
+  .lead p.lede{color:rgba(255,255,255,0.72); margin-top:14px; font-size:15.5px; max-width:420px;}
+  .lead-points{margin-top:26px; display:flex; flex-direction:column; gap:12px;}
+  .lead-points div{display:flex; gap:10px; font-size:14.5px; color:rgba(255,255,255,0.85);}
+  .lead-points span.chk{color:var(--orange); font-weight:700;}
+
+  form.ticket-form{
+    background:var(--paper-hi); color:var(--ink); padding:30px 30px 26px; border:1.5px solid rgba(0,0,0,0.15);
+  }
+  .form-head{display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px dashed var(--concrete-line); padding-bottom:16px; margin-bottom:18px;}
+  .form-head h3{font-size:22px;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field.full{grid-column:1 / -1;}
+  .field label{font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--concrete); font-weight:600;}
+  .field input, .field select, .field textarea{
+    font-family:'Inter'; font-size:14.5px; padding:11px 12px;
+    border:1.5px solid rgba(22,40,61,0.35); background:#fff; color:var(--ink);
+    border-radius:var(--radius);
+  }
+  .field textarea{resize:vertical; min-height:70px;}
+  .form-submit{width:100%; justify-content:center; margin-top:6px; font-size:16.5px; padding:15px;}
+  .form-note{font-size:11.5px; color:var(--concrete); margin-top:12px; text-align:center;}
+  .success-panel{display:none; text-align:center; padding:28px 10px;}
+  .success-panel.show{display:block;}
+  .success-panel .ht-status{margin:0 auto 14px;}
+  .success-panel h3{font-size:24px; margin-bottom:8px;}
+  .success-panel p{font-size:14px; color:var(--concrete);}
+
+  /* ===== Footer ===== */
+  footer{background:#0F1D2C; color:rgba(255,255,255,0.65); padding:46px 0 28px; font-size:13.5px;}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:32px; padding-bottom:32px; border-bottom:1px solid rgba(255,255,255,0.12);}
+  footer h4{color:#fff; font-size:15px; margin-bottom:14px; letter-spacing:0.04em;}
+  footer a{text-decoration:none; color:rgba(255,255,255,0.65);}
+  footer a:hover{color:#fff;}
+  footer ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:9px;}
+  .foot-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:20px; flex-wrap:wrap; gap:10px;}
+  .foot-bottom .mono{font-size:12px; color:rgba(255,255,255,0.45);}
+
+  /* ===== Responsive ===== */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr; gap:44px;}
+    .hero-ticket{transform:rotate(0.6deg); max-width:460px;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .testi-grid{grid-template-columns:1fr 1fr;}
+    .process{grid-template-columns:1fr;}
+    .proc-step{border-right:none; border-bottom:1.5px dashed var(--concrete-line);}
+    .proc-step:last-child{border-bottom:none;}
+    .area-wrap{grid-template-columns:1fr;}
+    .lead-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:720px){
+    nav.links{display:none;}
+    .menu-btn{display:block;}
+    .header-cta .phone-link small{display:none;}
+    .services-grid{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .hero{padding:44px 0 60px;}
+    .section{padding:60px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap nav-row">
+    <a href="#top" class="logo"><span class="mark">SL</span> Southline<span style="color:var(--orange)">.</span></a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#area">Service area</a>
+    </nav>
+    <div class="header-cta">
+      <a href="tel:13055550142" class="phone-link">
+        <small>Call for a same-week estimate</small>
+        <strong>(305) 555-0142</strong>
+      </a>
+      <a href="#estimate" class="btn btn-ghost" style="display:none" id="headerCtaBtn">Get estimate</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">MIAMI-DADE &amp; BROWARD · LICENSED &amp; INSURED</div>
+      <h1>Home repairs,<br>written up like a <span>work order</span>,<br>not a guess.</h1>
+      <p class="hero-sub">Southline sends a real technician, opens a real ticket, and gives you a real number before anyone touches a wall. No vague quotes, no upsell theater &mdash; just the job, priced.</p>
+      <div class="hero-actions">
+        <a href="#estimate" class="btn btn-primary">Get your free estimate &rarr;</a>
+        <a href="tel:13055550142" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,0.5)">Or call (305) 555-0142</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>4.9 / 5</strong><span>212 verified reviews</span></div>
+        <div><strong>24 hr</strong><span>average estimate turnaround</span></div>
+        <div><strong>3,400+</strong><span>tickets closed since 2019</span></div>
+      </div>
+    </div>
+
+    <div class="hero-ticket">
+      <div class="ht-top">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px;">ESTIMATE TICKET</div>
+          <div class="ht-num" id="ticketNum">SO-10482</div>
+        </div>
+        <div style="text-align:right">
+          <div class="ht-status" id="ticketStatus">RECEIVED</div>
+        </div>
+      </div>
+      <div class="ht-body">
+        <div class="ht-row"><span>Customer</span><span>J. Alvarez &mdash; Doral, FL</span></div>
+        <div class="ht-row"><span>Issue</span><span>Kitchen faucet + drywall patch</span></div>
+        <div class="ht-row"><span>Tech assigned</span><span>M. Herrera</span></div>
+        <div class="ht-row"><span>Site visit</span><span>Tomorrow, 9:00&ndash;11:00 AM</span></div>
+        <div class="ht-row"><span>Estimate</span><span>$310&ndash;$380</span></div>
+      </div>
+      <div class="ht-stamp">NO OBLIGATION</div>
+    </div>
+  </div>
+</section>
+
+<div class="trustbar">
+  <div class="wrap">
+    <div class="tb-item"><span class="seal">LIC</span> Licensed general contracting</div>
+    <div class="tb-item"><span class="seal">INS</span> Fully insured &amp; bonded</div>
+    <div class="tb-item"><span class="seal">BBB</span> A+ rated, BBB accredited</div>
+    <div class="tb-item"><span class="seal">5Y</span> Workmanship guarantee</div>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">WHAT WE FIX</div>
+      <h2>One call covers the whole punch list.</h2>
+      <p>Every job gets its own ticket number, its own tech, and its own written price &mdash; whether it's a leaky trap or a full kitchen.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="ticket svc">
+        <span class="ticket-code">CODE 01 &middot; PLUMBING</span>
+        <h3>Plumbing repair</h3>
+        <p>Leaks, clogged lines, water heaters, fixture swaps. Diagnosed on the first visit.</p>
+        <span class="svc-tag">Avg. ticket: $180&ndash;$650</span>
+      </div>
+
+      <div class="ticket svc">
+        <span class="ticket-code">CODE 02 &middot; ELECTRICAL</span>
+        <h3>Electrical repair</h3>
+        <p>Outlets, panels, fixture installs, code corrections for inspections and sales.</p>
+        <span class="svc-tag">Avg. ticket: $150&ndash;$900</span>
+      </div>
+
+      <div class="ticket svc">
+        <span class="ticket-code">CODE 03 &middot; DRYWALL</span>
+        <h3>Drywall &amp; patching</h3>
+        <p>Water damage, cracks, popcorn removal, texture matching that actually matches.</p>
+        <span class="svc-tag">Avg. ticket: $120&ndash;$500</span>
+      </div>
+
+      <div class="ticket svc">
+        <span class="ticket-code">CODE 04 &middot; PAINT</span>
+        <h3>Interior &amp; exterior paint</h3>
+        <p>Single rooms to full exteriors. Prep, primer, and paint from crews who mask everything.</p>
+        <span class="svc-tag">Avg. ticket: $400&ndash;$3,200</span>
+      </div>
+
+      <div class="ticket svc">
+        <span class="ticket-code">CODE 05 &middot; FLOORING</span>
+        <h3>Flooring &amp; tile</h3>
+        <p>Tile, vinyl plank, and hardwood repair or full replacement, room by room.</p>
+        <span class="svc-tag">Avg. ticket: $600&ndash;$4,500</span>
+      </div>
+
+      <div class="ticket svc">
+        <span class="ticket-code">CODE 06 &middot; REMODEL</span>
+        <h3>Kitchen &amp; bath remodel</h3>
+        <p>Cabinets, counters, vanities, and full gut remodels with a fixed-scope proposal.</p>
+        <span class="svc-tag">Avg. ticket: $3,500+</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">HOW A TICKET MOVES</div>
+      <h2>From call to closed-out job.</h2>
+      <p>The same three stamps every job passes through &mdash; so you always know exactly where yours stands.</p>
+    </div>
+    <div class="process">
+      <div class="proc-step">
+        <span class="proc-stamp">RECEIVED</span>
+        <h3>Tell us the problem</h3>
+        <p>Submit the form or call. We ask a few questions and open a ticket &mdash; usually same day.</p>
+      </div>
+      <div class="proc-step">
+        <span class="proc-stamp">SCHEDULED</span>
+        <h3>A tech comes out</h3>
+        <p>We inspect, measure, and hand you a written estimate before any work starts. No surprises after.</p>
+      </div>
+      <div class="proc-step">
+        <span class="proc-stamp">COMPLETED</span>
+        <h3>Job done, ticket closed</h3>
+        <p>We finish, clean up, and walk you through the work. Your ticket closes with a 5-year guarantee attached.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">CLOSED TICKETS</div>
+      <h2>What homeowners say after the crew leaves.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="ticket testi">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"Quoted $340 for the faucet and drywall patch. Bill was $340. First contractor in years who didn't pad the invoice."</p>
+        <div class="testi-sig"><strong>J. Alvarez</strong><span>Doral, FL</span></div>
+      </div>
+      <div class="ticket testi">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"Panel upgrade for a home sale, done in one day so we didn't lose the closing date. Inspector signed off same week."</p>
+        <div class="testi-sig"><strong>R. Fernandez</strong><span>Pembroke Pines, FL</span></div>
+      </div>
+      <div class="ticket testi">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"Full bathroom remodel, fixed price up front, finished two days ahead of schedule. Sending them to my mom next."</p>
+        <div class="testi-sig"><strong>K. Nguyen</strong><span>Hollywood, FL</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="area">
+  <div class="wrap area-wrap">
+    <div>
+      <div class="eyebrow">DISPATCH ZONE</div>
+      <h2 style="font-size:clamp(28px,3.2vw,38px); margin-top:10px;">We run trucks across Miami-Dade &amp; Broward.</h2>
+      <p style="color:var(--concrete); margin-top:14px; max-width:440px;">If you're inside the zone below, most estimates are scheduled within 24&ndash;48 hours.</p>
+      <div class="area-list">
+        <span class="area-chip">Miami</span>
+        <span class="area-chip">Doral</span>
+        <span class="area-chip">Miami Gardens</span>
+        <span class="area-chip">Hialeah</span>
+        <span class="area-chip">Coral Gables</span>
+        <span class="area-chip">Aventura</span>
+        <span class="area-chip">Hollywood</span>
+        <span class="area-chip">Pembroke Pines</span>
+        <span class="area-chip">Fort Lauderdale</span>
+        <span class="area-chip">Miramar</span>
+        <span class="area-chip">Plantation</span>
+        <span class="area-chip">Weston</span>
+      </div>
+    </div>
+    <div class="ticket" style="--hole-bg:var(--paper-hi);">
+      <span class="ticket-code">SERVICE RADIUS</span>
+      <h3 style="font-size:22px; margin:10px 0 12px;">Not sure if you're covered?</h3>
+      <p style="font-size:14.5px; color:var(--concrete); margin:0 0 16px;">Send your zip code with the estimate form and we'll confirm dispatch within the hour &mdash; or point you to who does cover it.</p>
+      <a href="#estimate" class="btn btn-primary" style="box-shadow:4px 4px 0 var(--ink); font-size:14.5px; padding:12px 20px;">Check my address &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="lead" id="estimate">
+  <div class="wrap lead-grid">
+    <div>
+      <div class="eyebrow" style="color:var(--orange)">OPEN A TICKET</div>
+      <h2>Get a written estimate, not a ballpark.</h2>
+      <p class="lede">Tell us what's broken. A real technician calls to confirm details and get you on the schedule &mdash; usually same day.</p>
+      <div class="lead-points">
+        <div><span class="chk">&#10003;</span> No cost, no obligation to book</div>
+        <div><span class="chk">&#10003;</span> Estimate held in writing for 30 days</div>
+        <div><span class="chk">&#10003;</span> Licensed techs, background-checked</div>
+        <div><span class="chk">&#10003;</span> Most estimates scheduled within 24&ndash;48 hrs</div>
+      </div>
+    </div>
+
+    <form class="ticket-form" id="leadForm" novalidate>
+      <div id="formFields">
+        <div class="form-head">
+          <div>
+            <div class="eyebrow" style="color:var(--rust)">NEW ESTIMATE REQUEST</div>
+            <h3>Your info</h3>
+          </div>
+          <span class="ticket-code" id="formTicketNum">SO-10483</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="(305) 000-0000">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="zip">Zip code</label>
+            <input type="text" id="zip" name="zip" required inputmode="numeric" placeholder="33055">
+          </div>
+          <div class="field">
+            <label for="service">Service needed</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Choose one</option>
+              <option>Plumbing repair</option>
+              <option>Electrical repair</option>
+              <option>Drywall &amp; patching</option>
+              <option>Interior / exterior paint</option>
+              <option>Flooring &amp; tile</option>
+              <option>Kitchen / bath remodel</option>
+              <option>Something else</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="details">What's going on?</label>
+          <textarea id="details" name="details" placeholder="e.g. Kitchen faucet leaking under the sink, drywall stain above it too."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary form-submit">Request my free estimate</button>
+        <p class="form-note">By submitting, you agree to be contacted about this request by phone, text, or email.</p>
+      </div>
+
+      <div class="success-panel" id="successPanel">
+        <div class="ht-status" style="display:inline-block;">RECEIVED</div>
+        <h3 id="successTicket">Ticket SO-10483 opened</h3>
+        <p>Thanks &mdash; a dispatcher will call within one business hour to confirm your appointment window.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo" style="margin-bottom:12px;"><span class="mark">SL</span> Southline<span style="color:var(--orange)">.</span></a>
+        <p style="max-width:260px; color:rgba(255,255,255,0.5); font-size:13px; line-height:1.6;">Licensed home repair and renovation contractor serving Miami-Dade and Broward County.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Plumbing</a></li>
+          <li><a href="#services">Electrical</a></li>
+          <li><a href="#services">Drywall &amp; paint</a></li>
+          <li><a href="#services">Remodels</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#process">How it works</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#area">Service area</a></li>
+          <li><a href="#estimate">Get an estimate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:13055550142">(305) 555-0142</a></li>
+          <li><a href="mailto:hello@southlinehomerepair.com">hello@southlinehomerepair.com</a></li>
+          <li>Mon&ndash;Sat, 7 AM&ndash;7 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="mono">&copy; 2026 Southline Home Repair Co. &middot; License #GC-000000 &middot; Insured &amp; Bonded</span>
+      <span class="mono">Miami-Dade &amp; Broward County, FL</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky header shadow on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+
+  // Ticket numbers: randomize once on load for a bit of life
+  const baseNum = 10480 + Math.floor(Math.random() * 40);
+  document.getElementById('ticketNum').textContent = 'SO-' + baseNum;
+  document.getElementById('formTicketNum').textContent = 'SO-' + (baseNum + 1);
+
+  // Lead form submit -> success panel (no backend wired up yet, see note to JP)
+  const form = document.getElementById('leadForm');
+  const fields = document.getElementById('formFields');
+  const success = document.getElementById('successPanel');
+  const successTicket = document.getElementById('successTicket');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(f => { if (!f.value.trim()) valid = false; });
+    if (!valid) { form.reportValidity(); return; }
+
+    successTicket.textContent = 'Ticket SO-' + (baseNum + 1) + ' opened';
+    fields.style.display = 'none';
+    success.classList.add('show');
+
+    // TODO (JP): wire this to a real endpoint (Formspree / Zapier webhook / CRM API)
+    // Example payload shape below for whichever backend gets connected:
+    // { name, phone, zip, service, details }
+  });
+</script>
+
+</body>
+</html>
